@@ -1,0 +1,135 @@
+# do ../scripts/run.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 21:10:36 on Dec 03,2026
+# vlog ../test/fetch_pkg.sv ../test/fetch.sv ../test/fetch_if.sv ../test/fetch_pkg.sv ../test/fetch_tb.sv ../test/top.sv 
+# -- Compiling package fetch_pkg
+# -- Compiling package fetch_sv_unit
+# -- Importing package fetch_pkg
+# -- Compiling module fetch
+# -- Compiling package fetch_if_sv_unit
+# -- Importing package fetch_pkg
+# -- Compiling interface fetch_if
+# ** Warning: ../test/fetch_pkg.sv(1): (vlog-2275) Existing package 'fetch_pkg' will be overwritten.
+# -- Compiling package fetch_pkg
+# -- Compiling package fetch_tb_sv_unit
+# -- Importing package fetch_pkg
+# -- Compiling module fetch_tb
+# ** Warning: ../test/fetch_tb.sv(9): (vlog-2186) SystemVerilog testbench feature
+# (randomization, coverage or assertion) detected in the design.
+# These features are only supported in Questasim.
+# ** Warning: ../test/fetch_tb.sv(9): (vlog-2186) SystemVerilog testbench feature
+# (randomization, coverage or assertion) detected in the design.
+# These features are only supported in Questasim.
+# ** Warning: ../test/fetch_tb.sv(14): (vlog-2186) SystemVerilog testbench feature
+# (randomization, coverage or assertion) detected in the design.
+# These features are only supported in Questasim.
+# -- Compiling package top_sv_unit
+# -- Importing package fetch_pkg
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+# End time: 21:10:37 on Dec 03,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 4
+# vsim work.top 
+# Start time: 21:10:37 on Dec 03,2026
+# Loading sv_std.std
+# Loading work.fetch_pkg
+# Loading work.top_sv_unit
+# Loading work.top
+# Loading work.fetch_if_sv_unit
+# Loading work.fetch_if
+# Loading work.fetch_sv_unit
+# Loading work.fetch
+# Loading work.fetch_tb_sv_unit
+# Loading work.fetch_tb
+# ** Warning: (vsim-8311) System Verilog assertions are supported only in Questasim.
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+#           File in use by: lapdi  Hostname: DISHA  ProcessID: 7796
+#           Attempting to use alternate WLF file "./wlfta3h7nv".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+#           Using alternate file: ./wlfta3h7nv
+# @0 ns:initialization&&test_reset
+# @5 ns: state = up_pc ,pc=x, npc=x, r=1
+# @15 ns: state = up_pc ,pc=x, npc=x, r=1
+# @25 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @35 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @45 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @55 ns:test_tacken
+# @55 ns: state = up_pc ,pc=3001, npc=3002, r=1
+# @65 ns: state = up_pc ,pc=3002, npc=3003, r=1
+# @75 ns:test_inc_pc
+# @75 ns: state = up_pc ,pc=3456, npc=3457, r=1
+# @85 ns: state = up_pc ,pc=3456, npc=3457, r=1
+# @95 ns: state = up_pc ,pc=3457, npc=3458, r=1
+# @105 ns:test1_noneffictive_states
+# @105 ns: state = up_pc ,pc=3458, npc=3459, r=1
+# @115 ns: state = f ,pc=3459, npc=345a, r=1
+# @125 ns: state = f ,pc=3459, npc=345a, r=1
+# @135 ns: state = d ,pc=3459, npc=345a, r=1
+# @145 ns: state = d ,pc=3459, npc=345a, r=1
+# @155 ns: state = ex ,pc=3459, npc=345a, r=1
+# @165 ns: state = ex ,pc=3459, npc=345a, r=1
+# @175 ns: state = up_rf ,pc=3459, npc=345a, r=1
+# @185 ns: state = up_rf ,pc=3459, npc=345a, r=1
+# @195 ns: state = calc_pc ,pc=3459, npc=345a, r=1
+# @205 ns: state = calc_pc ,pc=3459, npc=345a, r=1
+# @215 ns: state = calc_mem ,pc=3459, npc=345a, r=1
+# @225 ns:test2_noneffictive_states
+# @225 ns: state = calc_mem ,pc=3459, npc=345a, r=1
+# @235 ns: state = f ,pc=3459, npc=345a, r=1
+# @245 ns: state = f ,pc=3459, npc=345a, r=1
+# @255 ns: state = d ,pc=3459, npc=345a, r=1
+# @265 ns: state = d ,pc=3459, npc=345a, r=1
+# @275 ns: state = ex ,pc=3459, npc=345a, r=1
+# @285 ns: state = ex ,pc=3459, npc=345a, r=1
+# @295 ns: state = up_rf ,pc=3459, npc=345a, r=1
+# @305 ns: state = up_rf ,pc=3459, npc=345a, r=1
+# @315 ns: state = calc_pc ,pc=3459, npc=345a, r=1
+# @325 ns: state = calc_pc ,pc=3459, npc=345a, r=1
+# @335 ns: state = calc_mem ,pc=3459, npc=345a, r=1
+# @345 ns:test_effictive_states
+# @345 ns: state = calc_mem ,pc=3459, npc=345a, r=1
+# @355 ns: state = read ,pc=z, npc=345a, r=z
+# @365 ns: state = read ,pc=z, npc=345a, r=z
+# @375 ns: state = ind_read ,pc=z, npc=345a, r=z
+# @385 ns: state = ind_read ,pc=z, npc=345a, r=z
+# @395 ns: state = write ,pc=z, npc=345a, r=z
+# @405 ns:test_mid_reset & 1st periority
+# @405 ns: state = write ,pc=z, npc=345a, r=z
+# @415 ns: state = up_pc ,pc=3459, npc=345a, r=1
+# @425 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @435 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @445 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @455 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @465 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @475 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @485 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @495 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @505 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @515 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @525 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @535 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @545 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @555 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @565 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @575 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @585 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @595 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @605 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @615 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @625 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @635 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @645 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @655 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @665 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @675 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @685 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @695 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @705 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# @715 ns: state = up_pc ,pc=3000, npc=3001, r=1
+# ** Note: $stop    : ../test/fetch_tb.sv(106)
+#    Time: 725 ns  Iteration: 2  Instance: /top/tb
+# Break in Module fetch_tb at ../test/fetch_tb.sv line 106
+# Stopped at ../test/fetch_tb.sv line 106
