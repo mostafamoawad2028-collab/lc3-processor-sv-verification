@@ -77,29 +77,29 @@ $display("@%0t ns:test_effictive_states",$realtime);
 tb_if.cbt.state<=read;                 //from 346 ns
 tb_if.cbt.tacken<=0;                   //from 346 ns
 tb_if.cbt.target<=16'habcd;            //from 346 ns
-repeat(2) @(tb_if.cbt);                /*at 255 at 265*/
-imp_state1: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 264 ns in ?! needed input at 255 from dut read state at 255 
+repeat(1) @(tb_if.cbt);                /*at 255*/
+imp_state1: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 254 ns in ?! needed input at 246 from dut read state at 246 
 
-tb_if.cbt.state<=ind_read;             //from 266 ns
+tb_if.cbt.state<=ind_read;             //from 256 ns
+tb_if.cbt.tacken<=0;                   //from 256 ns
+tb_if.cbt.target<=16'habcd;            //from 256 ns
+repeat(1) @(tb_if.cbt);                /*at 265*/
+imp_state2: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 264 ns in ?! needed input at 256 from dut read state at 256 
+
+
+tb_if.cbt.state<=write;                //from 266 ns
 tb_if.cbt.tacken<=0;                   //from 266 ns
 tb_if.cbt.target<=16'habcd;            //from 266 ns
-repeat(2) @(tb_if.cbt);                /*at 275 at 285*/
-imp_state2: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 284 ns in ?! needed input at 275 from dut read state at 275 
-
-
-tb_if.cbt.state<=write;                //from 286 ns
-tb_if.cbt.tacken<=0;                   //from 286 ns
-tb_if.cbt.target<=16'habcd;            //from 286 ns
-repeat(2) @(tb_if.cbt);                /*at 295 at 305*/
-imp_state3: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 304 ns in ?! needed input at 295 from dut read state at 295 
+repeat(1) @(tb_if.cbt);                /*at 275*/
+imp_state3: assert(tb_if.cbt.pc=== 16'hzzzz && tb_if.cbt.read=== 1'bz);//from 274 ns in ?! needed input at 266 from dut read state at 266 
 
 $display("@%0t ns:test_mid_reset & 1st periority", $realtime);
-  tb_if.cbt.state<=up_pc;              //from 306 ns
-  tb_if.cbt.rst    <= 1;               //from 306 ns
-  tb_if.cbt.tacken <= 1;               //from 306 ns
-  tb_if.cbt.target <= 16'h5555;        //from 306 ns 
-  repeat(2) @(tb_if.cbt);              /*at 315 at 325*/
-  mid_rst: assert(tb_if.cbt.pc == 16'h3000);//from 324 ns in ?! needed input at 315 from dut read state at 315 
+  tb_if.cbt.state<=up_pc;              //from 276 ns
+  tb_if.cbt.rst    <= 1;               //from 276 ns
+  tb_if.cbt.tacken <= 1;               //from 276 ns
+  tb_if.cbt.target <= 16'h5555;        //from 276 ns 
+  repeat(2) @(tb_if.cbt);              /*at 285 at 295*/
+  mid_rst: assert(tb_if.cbt.pc == 16'h3000);//from 294 ns in ?! needed input at 285 from dut read state at 285 
 
 
 repeat(30) @(tb_if.cbt);
