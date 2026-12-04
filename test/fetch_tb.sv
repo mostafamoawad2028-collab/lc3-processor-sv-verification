@@ -4,25 +4,25 @@ module fetch_tb (fetch_if.tb tb_if,fetch_if.mnt mnt_if);
 
 initial forever @(mnt_if.cbm)
 $display("@%0t ns: state = %0s ,pc=%0h, npc=%0h, r=%0b" , $realtime,
-         mnt_if.cbm.state,mnt_if.cbm.pc,mnt_if.cbm.npc,mnt_if.cbm.read);
+         mnt_if.state,mnt_if.pc,mnt_if.npc,mnt_if.read);
 
 property p_npc_check;
-  @(mnt_if.cbm)
-  (!(mnt_if.cbm.state inside {read, ind_read, write}) && !$isunknown(mnt_if.cbm.pc)) |-> 
-    (mnt_if.cbm.npc == (mnt_if.cbm.pc + 16'h0001));
+  @(mnt_if.clk)
+  (!(mnt_if.state inside {read, ind_read, write}) && !$isunknown(mnt_if.pc)) |-> 
+    (mnt_if.npc == (mnt_if.pc + 16'h0001));
 endproperty
 ast_npc: assert property (p_npc_check)
-  else $error("@%0t ns: NPC mismatch! pc=%0h, npc=%0h", $realtime, mnt_if.cbm.pc, mnt_if.cbm.npc);
+  else $error("@%0t ns: NPC mismatch! pc=%0h, npc=%0h", $realtime, mnt_if.pc, mnt_if.npc);
 
 property p_read_check;
-  @(mnt_if.cbm)
-  if (mnt_if.cbm.state inside {read, ind_read, write})
-    (mnt_if.cbm.read === 1'bz)
+  @(mnt_if.clk)
+  if (mnt_if.state inside {read, ind_read, write})
+    (mnt_if.read === 1'bz)
   else
-    (mnt_if.cbm.read === 1'b1);
+    (mnt_if.read === 1'b1);
 endproperty
 ast_read: assert property (p_read_check)
-  else $error("@%0t ns: READ signal error! state=%0s, r=%0b", $realtime, mnt_if.cbm.state.name(), mnt_if.cbm.read);
+  else $error("@%0t ns: READ signal error! state=%0s, r=%0b", $realtime, mnt_if.state.name(), mnt_if.read);
 
 initial begin
  state_e temp;

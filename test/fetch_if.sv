@@ -16,12 +16,12 @@ state_e state;
         
         clocking cbm @(posedge clk);
         default input #1ns output #1ns; 
-        input read,pc,npc,rst,tacken,target,state;
+        input rst,tacken,target;
         endclocking
 
 
 modport dut(input clk,rst,tacken,state,target, output read,pc,npc);
 modport tb (clocking cbt);
-modport mnt(clocking cbm);
+modport mnt(clocking cbm,input clk,read,pc,npc,state);
 
 endinterface //fetch_if
