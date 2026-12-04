@@ -8,8 +8,7 @@ $display("@%0t ns: state = %0s ,pc=%0h, npc=%0h, r=%0b" , $realtime,
 
 property p_npc_check;
   @(mnt_if.clk)
-  (!(mnt_if.state inside {read, ind_read, write}) && !$isunknown(mnt_if.pc)) |-> 
-    (mnt_if.npc == (mnt_if.pc + 16'h0001));
+  (!(mnt_if.state inside {read, ind_read, write}) && !$isunknown(mnt_if.pc)) |-> (mnt_if.npc == (mnt_if.pc + 16'h0001));
 endproperty
 ast_npc: assert property (p_npc_check)
   else $error("@%0t ns: NPC mismatch! pc=%0h, npc=%0h", $realtime, mnt_if.pc, mnt_if.npc);
